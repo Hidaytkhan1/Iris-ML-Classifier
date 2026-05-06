@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Iris versicolor illustration">
+  <rect width="320" height="260" rx="28" fill="#f2fff9"/>
+  <path d="M160 230c2-48 2-86 0-124" stroke="#277a58" stroke-width="8" stroke-linecap="round"/>
+  <path d="M158 124C84 61 46 99 46 99s21 78 93 61" fill="#39b6ff" opacity=".9"/>
+  <path d="M162 124c74-65 112-25 112-25s-21 79-94 61" fill="#14b884" opacity=".9"/>
+  <path d="M160 119c-12-79 26-104 26-104s23 50-5 105" fill="#a65fec" opacity=".9"/>
+  <path d="M159 120c-34-63-75-65-75-65s5 54 56 83" fill="#f05a7e" opacity=".62"/>
+  <circle cx="160" cy="126" r="22" fill="#ffe08a"/>
+  <path d="M114 202c-40-16-72 9-72 9s37 28 82 6" fill="#2bc48a"/>
+  <path d="M205 199c43-13 73 16 73 16s-40 23-82 0" fill="#2bc48a"/>
+</svg>

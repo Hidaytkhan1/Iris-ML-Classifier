@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Iris setosa illustration">
+  <rect width="320" height="260" rx="28" fill="#eef8ff"/>
+  <path d="M158 228c0-44 2-82 4-122" stroke="#2c8f67" stroke-width="8" stroke-linecap="round"/>
+  <path d="M160 121C92 45 55 72 55 72s5 88 82 86" fill="#6c8cff" opacity=".88"/>
+  <path d="M160 120c70-78 108-48 108-48s-7 88-84 85" fill="#8c5ff5" opacity=".88"/>
+  <path d="M160 117c-21-73 0-100 0-100s37 36 20 99" fill="#f05a7e" opacity=".9"/>
+  <circle cx="160" cy="123" r="21" fill="#ffd166"/>
+  <path d="M112 197c-36-12-62 12-62 12s32 22 70 4" fill="#14b884"/>
+  <path d="M202 200c37-17 67 6 67 6s-33 25-76 9" fill="#14b884"/>
+</svg>

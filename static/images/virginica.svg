@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Iris virginica illustration">
+  <rect width="320" height="260" rx="28" fill="#fff5f8"/>
+  <path d="M162 232c-2-52-1-94 3-128" stroke="#2f805f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M160 119C75 34 38 82 38 82s12 98 99 82" fill="#f05a7e" opacity=".88"/>
+  <path d="M162 119c88-90 124-38 124-38s-14 99-101 83" fill="#c05cff" opacity=".9"/>
+  <path d="M161 116c-16-91 25-113 25-113s32 50-4 115" fill="#1677ff" opacity=".85"/>
+  <path d="M160 122c-52-63-94-40-94-40s30 62 84 61" fill="#ffb454" opacity=".55"/>
+  <circle cx="162" cy="125" r="24" fill="#fff0a6"/>
+  <path d="M116 202c-48-19-78 8-78 8s38 32 88 7" fill="#14b884"/>
+  <path d="M204 203c51-20 82 7 82 7s-42 32-92 7" fill="#14b884"/>
+</svg>

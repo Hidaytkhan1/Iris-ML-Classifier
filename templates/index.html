@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Machine Learning-based Iris flower species classifier using Flask and Random Forest.">
+    <title>Iris ML Classifier</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">
+            <span class="brand-mark"><i class="fa-solid fa-seedling"></i></span>
+            <span>Iris ML Classifier</span>
+        </a>
+        <div class="nav-actions">
+            <a href="#predictor">Predict</a>
+            <a href="#facts">Flower Facts</a>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Random Forest Classification</p>
+                <h1>Machine Learning-Based Iris Flower Species Identification</h1>
+                <p class="hero-text">
+                    Enter four botanical measurements and receive a species prediction,
+                    confidence score, visual profile, and concise species insight.
+                </p>
+                <div class="hero-stats" aria-label="Model highlights">
+                    <div>
+                        <strong>100%</strong>
+                        <span>Typical test accuracy</span>
+                    </div>
+                    <div>
+                        <strong>3</strong>
+                        <span>Iris species</span>
+                    </div>
+                    <div>
+                        <strong>4</strong>
+                        <span>Input features</span>
+                    </div>
+                </div>
+            </div>
+            <div class="accuracy-panel">
+                <span class="panel-label">Accuracy Meter</span>
+                <div class="meter" data-value="100">
+                    <span>100%</span>
+                </div>
+                <p>Trained with Scikit-learn on the classic Iris dataset.</p>
+            </div>
+        </section>
+
+        <section id="predictor" class="predictor-shell">
+            <form id="predictionForm" class="glass-card" autocomplete="off">
+                <div class="section-heading">
+                    <p class="eyebrow">Prediction Console</p>
+                    <h2>Enter Flower Measurements</h2>
+                </div>
+
+                <div class="input-grid">
+                    <label>
+                        <span>Sepal Length (cm)</span>
+                        <input type="number" name="sepal_length" min="0" max="10" step="0.1" value="5.1" required>
+                    </label>
+                    <label>
+                        <span>Sepal Width (cm)</span>
+                        <input type="number" name="sepal_width" min="0" max="10" step="0.1" value="3.5" required>
+                    </label>
+                    <label>
+                        <span>Petal Length (cm)</span>
+                        <input type="number" name="petal_length" min="0" max="10" step="0.1" value="1.4" required>
+                    </label>
+                    <label>
+                        <span>Petal Width (cm)</span>
+                        <input type="number" name="petal_width" min="0" max="10" step="0.1" value="0.2" required>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Predict Species
+                    </button>
+                    <button class="secondary-btn" type="reset">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <aside id="resultCard" class="result-card hidden" aria-live="polite">
+                <div class="result-image-wrap">
+                    <img id="speciesImage" src="" alt="Predicted iris species">
+                </div>
+                <div class="result-content">
+                    <p class="eyebrow">Predicted Species</p>
+                    <h2 id="speciesName">Awaiting Input</h2>
+                    <div class="confidence-line">
+                        <span>Confidence</span>
+                        <strong id="confidenceValue">0%</strong>
+                    </div>
+                    <div class="confidence-track">
+                        <span id="confidenceBar"></span>
+                    </div>
+                    <p id="speciesDescription"></p>
+                    <div class="fact-pill">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="speciesFact"></span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section id="facts" class="facts-section">
+            <div class="section-heading">
+                <p class="eyebrow">Botanical Profiles</p>
+                <h2>Flower Facts</h2>
+            </div>
+            <div class="facts-grid">
+                <article>
+                    <img src="{{ url_for('static', filename='images/setosa.svg') }}" alt="Iris setosa">
+                    <h3>Setosa</h3>
+                    <p>Usually has short petals and is the easiest Iris class to separate with measurements.</p>
+                </article>
+                <article>
+                    <img src="{{ url_for('static', filename='images/versicolor.svg') }}" alt="Iris versicolor">
+                    <h3>Versicolor</h3>
+                    <p>Often lives in the middle measurement range between Setosa and Virginica.</p>
+                </article>
+                <article>
+                    <img src="{{ url_for('static', filename='images/virginica.svg') }}" alt="Iris virginica">
+                    <h3>Virginica</h3>
+                    <p>Typically shows longer petals, helping tree-based models detect its pattern.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="loader-card">
+            <div class="spinner"></div>
+            <p>Analyzing flower measurements...</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <footer>
+        Developed using Machine Learning and Flask
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
